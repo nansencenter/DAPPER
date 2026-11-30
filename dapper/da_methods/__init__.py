@@ -85,7 +85,7 @@ class da_method:
         """
         pb_name_hook = self.da_method if desc is None else desc  # noqa
         self.stats = Stats(self, HMM, xx, yy, **stat_kwargs)
-        time0 = time.time()
+        time0 = time.perf_counter()
         if fail_gently == "collect":
             with warnings.catch_warnings(record=True) as _caught:
                 warnings.simplefilter("always")
@@ -111,7 +111,7 @@ class da_method:
                             _print_cropped_traceback(ERR)
                     else:
                         raise
-        self.stats.register("duration", time.time() - time0)
+        self.stats.register("duration", time.perf_counter() - time0)
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__(**kwargs)
