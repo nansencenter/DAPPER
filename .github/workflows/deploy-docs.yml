@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --extra doc
-      - run: uv run mkdocs build -f properdocs.yml
+      - run: uv run properdocs build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/

@@ -143,11 +143,11 @@ Both `ruff` and `ty` ship with language server support for in-editor diagnostics
 
 ## Writing documentation
 
-The documentation is built with `mkdocs` and should be written in [markdown syntax](https://www.markdownguide.org/cheat-sheet/).
+The documentation is built with `properdocs` (a continuation of MkDocs 1.x) and should be written in [markdown syntax](https://www.markdownguide.org/cheat-sheet/).
 You can preview the rendered html docs by running
 
 ```sh
-mkdocs serve
+properdocs serve
 ```
 
 - Temporarily disable `mkdocs-jupyter` in `properdocs.yml` to speed up build reloads.
@@ -156,7 +156,7 @@ mkdocs serve
   (TODO 4: checkup on bug resolved?):
 
   ```sh
-  mkdocs serve 2>&1 | grep -Ev '^\[WARNING\] Div at|^[0-9]+\.[0-9]+\.[0-9]'
+  properdocs serve 2>&1 | grep -Ev '^\[WARNING\] Div at|^[0-9]+\.[0-9]+\.[0-9]'
   ```
 
 Docstrings should be written in the [style of numpy](https://mkdocstrings.github.io/griffe/reference/docstrings/#numpydoc-style).
@@ -178,7 +178,7 @@ The following works, but does not get validated! `[link label](../sibling-page)`
     Previously, absolute links were not officially supported by MkDocs, meaning "not modified at all".
     Thus, if made like so `[label](/DAPPER/references)`,
     i.e. without `.md` and including `/DAPPER`,
-    then they would **work** (locally with `mkdocs serve` and with GitHub hosting).
+    then they would **work** (locally with `properdocs serve` and with GitHub hosting).
     Since [#3485](https://github.com/mkdocs/mkdocs/pull/3485) you can instead use `[label](/references)`
     i.e. omitting `DAPPER` (or whatever domain sub-dir is applied in `site_url`)
     by setting `properdocs.yml: validation: absolute_links: relative_to_docs`.
