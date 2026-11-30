@@ -595,7 +595,7 @@ class correlations:
             # Colorbar
             _ = ax.figure.colorbar(im, ax=ax, shrink=0.8)
             # Tune plot
-            plt.box(False)
+            ax.set_frame_on(False)
             ax.set_facecolor("w")
             ax.grid(False)
             ax.set_title("State correlation matrix:")
@@ -620,6 +620,7 @@ class correlations:
             ax2.set_yticks([0, 1] + list(ax2.get_yticks()[[0, -1]]))
             ax2.set_ylim(top=1)
             ax2.set_xlim(ax.get_xlim())
+            self.ylim_bottom = ax2.get_ylim()[0]
             ax2.legend(
                 frameon=True,
                 facecolor="w",
@@ -638,6 +639,7 @@ class correlations:
                 self.w = stats.w
         else:
             not_available_text(ax)
+            self.is_active = False
 
     # Update plot
     def __call__(self, key, E, P):
@@ -662,6 +664,8 @@ class correlations:
         AAF = circulant_ACF(C, do_abs=True)
         self.line_AC.set_ydata(ACF)
         self.line_AA.set_ydata(AAF)
+        # Expand (not shrink) the initial ylim to fit negative correlations.
+        self.ax2.set_ylim(bottom=min(self.ylim_bottom, ACF.min() - 0.05))
 
 
 def circulant_ACF(C, do_abs=False):
