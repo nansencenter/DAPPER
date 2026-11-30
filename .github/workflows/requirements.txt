@@ -1,0 +1,7 @@
+# Intentionally empty. Do not delete (yet).
+#
+# This file was deleted in 87b32a0d, but GitHub's dependency graph kept a
+# stale snapshot of it (from Dependabot run #1392306953), which raised
+# ~180 Dependabot alerts against old pinned versions. Re-adding it empty
+# should prompt Dependabot to re-scan and replace that snapshot.
+# Real dependencies are in pyproject.toml / uv.lock.
