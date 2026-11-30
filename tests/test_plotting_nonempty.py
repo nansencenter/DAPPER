@@ -199,7 +199,6 @@ def test_correlation_panels(half, monkeypatch):
         np.testing.assert_allclose(plot.line_AC.get_ydata(), [1, signed, signed])
         np.testing.assert_allclose(plot.line_AA.get_ydata(), [1, absolute, absolute])
 
-        assert plot.ax.get_shared_x_axes().joined(plot.ax, plot.ax2)
         assert not any(
             tick.label1.get_visible() or tick.label2.get_visible()
             for tick in plot.ax.xaxis.get_major_ticks()
@@ -210,3 +209,13 @@ def test_correlation_panels(half, monkeypatch):
             plot.ax.transData.transform(points)[:, 0],
             plot.ax2.transData.transform(points)[:, 0],
         )
+
+    # Zooming in on lags must leave the square matrix and both panel widths intact.
+    matrix_limits = plot.ax.get_xlim()
+    matrix_box = plot.ax.get_position()
+    plot.ax2.set_xlim(0, 1)
+    fig.canvas.draw()
+    np.testing.assert_allclose(plot.ax.get_xlim(), matrix_limits)
+    np.testing.assert_allclose(plot.ax2.get_xlim(), [0, 1])
+    for panel in (plot.ax, plot.ax2):
+        np.testing.assert_allclose(panel.get_position().intervalx, matrix_box.intervalx)

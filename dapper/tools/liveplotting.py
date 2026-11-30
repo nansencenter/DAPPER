@@ -600,7 +600,6 @@ class correlations:
             ax.grid(False)
             ax.set_title("State correlation matrix:")
             ax.tick_params(axis="x", labelbottom=False)
-            ax2.sharex(ax)
 
             (line_AC,) = ax2.plot(arange(Nx), ones(Nx), label="Correlation")
             (line_AA,) = ax2.plot(arange(Nx), ones(Nx), label="Abs. corr.")
@@ -620,6 +619,7 @@ class correlations:
             ax2.xaxis.set_major_locator(MaxNLocator(integer=True))
             ax2.set_yticks([0, 1] + list(ax2.get_yticks()[[0, -1]]))
             ax2.set_ylim(top=1)
+            ax2.set_xlim(ax.get_xlim())
             ax2.legend(
                 frameon=True,
                 facecolor="w",
